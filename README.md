@@ -264,10 +264,6 @@ ports:
 ### Variáveis Categóricas (One-Hot)
 - **MTRANS** (Transporte): Automobile, Bike, Motorbike, Public_Transportation, Walking
 
-## 👥 Autor
-
-Desenvolvido como parte do Tech Challenge - FIAP Data Visualization
-
 ## 📝 Licença
 
 Este projeto é de uso acadêmico.
