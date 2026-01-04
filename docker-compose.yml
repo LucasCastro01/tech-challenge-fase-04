@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  ml:
+    build:
+      context: ./ml
+      dockerfile: Dockerfile
+    container_name: tech-challenge-ml
+    volumes:
+      - ml-models:/app
+    networks:
+      - app-network
+
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile
+    container_name: tech-challenge-api
+    ports:
+      - "5000:5000"
+    volumes:
+      - ml-models:/app
+    networks:
+      - app-network
+    depends_on:
+      - ml
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+    container_name: tech-challenge-frontend
+    ports:
+      - "8501:8501"
+    networks:
+      - app-network
+    depends_on:
+      - api
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge
+
+volumes:
+  ml-models:
